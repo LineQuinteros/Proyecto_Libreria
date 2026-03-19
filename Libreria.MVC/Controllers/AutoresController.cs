@@ -2,6 +2,7 @@
 using Libreria.Modelos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Libreria.MVC.Controllers
 {
@@ -17,47 +18,74 @@ namespace Libreria.MVC.Controllers
         // GET: AutoresController/Details/5
         public ActionResult Details(int id)
         {
-            return View();
+            var autores = Crud<Autor>.GetById(id);
+            if (autores == null)
+            {
+                return NotFound();
+            }
+            return View(autores);
         }
+
+
+        private List<SelectListItem> GetPaises(){
+            var paises = Crud<Pais>.GetAll();
+            return paises.Select(p=> new SelectListItem
+            {
+                Value = p.Id.ToString(),
+                Text = p.Nombre_pais
+            }).ToList();
+        }
+
 
         // GET: AutoresController/Create
         public ActionResult Create()
         {
+            ViewBag.Paises = GetPaises();
             return View();
         }
 
         // POST: AutoresController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(Autor autor)
         {
             try
             {
+                Crud<Autor>.Create(autor);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch(Exception ex)
             {
-                return View();
+                ModelState.AddModelError("", ex.Message);
+                return View(autor);
             }
         }
 
         // GET: AutoresController/Edit/5
         public ActionResult Edit(int id)
         {
+            var autor = Crud<Autor>.GetById(id);
+            ViewBag.Paises = GetPaises();
+            if(autor == null)
+            {
+                return NotFound();
+            }
             return View();
         }
 
         // POST: AutoresController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public ActionResult Edit(int id, Autor autor)
         {
             try
             {
+                Crud<Autor>.Update(id, autor);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch(Exception ex)
             {
+                ModelState.AddModelError("", ex.Message);
                 return View();
             }
         }
@@ -65,21 +93,30 @@ namespace Libreria.MVC.Controllers
         // GET: AutoresController/Delete/5
         public ActionResult Delete(int id)
         {
-            return View();
+            var autor = Crud<Autor>.GetById(id);
+          
+            if (autor == null)
+            {
+                return NotFound();
+            }
+            return View(autor);
+            
         }
 
         // POST: AutoresController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public ActionResult Delete(int id, Autor autor)
         {
             try
             {
+                Crud<Autor>.Delete(id);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch(Exception ex)
             {
-                return View();
+                ModelState.AddModelError("",ex.Message);
+                return View(autor);
             }
         }
     }

@@ -2,6 +2,7 @@
 using Libreria.Modelos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Libreria.MVC.Controllers
 {
@@ -17,7 +18,35 @@ namespace Libreria.MVC.Controllers
         // GET: LibrosController/Details/5
         public ActionResult Details(int id)
         {
+            var libro = Crud<Libro>.GetById(id);
+            if(libro== null)
+            {
+                return NotFound();
+            }
             return View();
+        }
+
+        private List<SelectListItem> GetAutores()
+        {
+            var autores = Crud<Autor>.GetAll();
+            return autores.Select(a => new SelectListItem
+            {
+                Value = a.Id.ToString(),
+                Text = a.Nombres_Autor +" "+a.Apellidos_Autor
+               
+            }).ToList();
+        }
+
+
+        private List<SelectListItem> GetBibliotecas()
+        {
+            var bibliotecas = Crud<Biblioteca>.GetAll();
+            return bibliotecas.Select(b => new SelectListItem
+            {
+                Value = b.Id.ToString(),
+                Text = b.Nombre_Biblioteca+"\n"+b.Direccion
+
+            }).ToList();
         }
 
         // GET: LibrosController/Create
