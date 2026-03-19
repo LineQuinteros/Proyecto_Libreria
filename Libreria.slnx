@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="API.Consumer/API.Consumer.csproj" Id="a08658e7-1e8e-47cf-9a33-576183810e92" />
+  <Project Path="Libreria.API/Libreria.API.csproj" Id="c0ba614a-1946-47d8-ac84-74f35260e77f" />
+  <Project Path="Libreria.Modelos/Libreria.Modelos.csproj" Id="e024f3ea-41b5-4c24-95ec-18d579f53855" />
+  <Project Path="Libreria.MVC/Libreria.MVC.csproj" Id="a6a55060-e48b-4c4b-abe2-8b20a55101af" />
+</Solution>
